@@ -1,0 +1,189 @@
+/* Animated Grid System */
+.neural-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(168, 85, 247, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridPulse 8s ease-in-out infinite;
+    transform: perspective(500px) rotateX(60deg) scale(2);
+    transform-origin: center center;
+}
+
+@keyframes gridPulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Particle Canvas */
+#particleCanvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Hexagon Network */
+.hex-network {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hexagon {
+    position: absolute;
+    width: 80px;
+    height: 46px;
+    background: rgba(168, 85, 247, 0.05);
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    animation: hexPulse 4s ease-in-out infinite;
+    border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+@keyframes hexPulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+}
+
+/* Glowing Orbs */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: orbFloat 15s ease-in-out infinite;
+    z-index: 1;
+}
+@keyframes orbFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    33% {
+        transform: translate(50px, -50px);
+    }
+
+    66% {
+        transform: translate(-30px, 30px);
+    }
+}
+
+/* Digital Rain Effect */
+.digital-rain {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.rain-column {
+    position: absolute;
+    top: -100%;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, rgba(168, 85, 247, 0.8), transparent);
+    animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+    to {
+        transform: translateY(calc(100vh + 100px));
+    }
+}
+
+/* Circuit Paths */
+.circuit-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.circuit-path {
+    stroke: rgba(169, 85, 247, 0.24);
+    stroke-width: 1;
+    fill: none;
+    stroke-dasharray: 5 5;
+    animation: circuitFlow 3s linear infinite;
+}
+
+@keyframes circuitFlow {
+    to {
+        stroke-dashoffset: -20;
+    }
+}
+
+/* Central Node */
+.central-node {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px;
+    height: 90px;
+    z-index: 1;
+}
+
+.node-core {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(168, 85, 247, 0.6);
+    animation: nodePulse 2s ease-in-out infinite;
+}
+
+.node-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    animation: ringExpand 3s ease-out infinite;
+}
+
+@keyframes nodePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+    }
+
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+    }
+}
+
+@keyframes ringExpand {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}

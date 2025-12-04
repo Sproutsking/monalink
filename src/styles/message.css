@@ -1,0 +1,657 @@
+/* ============================================================================
+   ADVANCED MESSAGES SECTION - ULTRA MODERN DESIGN
+   ============================================================================ */
+
+/* ============================================================================
+   BASE LAYOUT
+   ============================================================================ */
+.messages-layout {
+    display: flex;
+    height: calc(100vh - 60px);
+    background: linear-gradient(135deg, #0a0a0f 0%, #13131a 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.messages-layout::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(200, 80, 200, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(139, 0, 139, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* ============================================================================
+   CHAT LIST SIDEBAR - REDESIGNED
+   ============================================================================ */
+.kan-chat-list {
+    width: 360px;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(200, 80, 200, 0.15);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Search Panel */
+.kan-search-panel {
+    padding: 8px;
+    background: linear-gradient(180deg, rgba(20, 20, 30, 0.8) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(200, 80, 200, 0.1);
+}
+
+.kan-search-wrapper {
+    position: relative;
+}
+
+.kan-search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(200, 80, 200, 0.6);
+    font-size: 18px;
+    z-index: 1;
+}
+
+.kan-search-input {
+    width: 100%;
+    background: rgba(26, 26, 36, 0.6);
+    border: 1.5px solid rgba(200, 80, 200, 0.2);
+    color: #ffffff;
+    padding: 8px 8px 8px 48px;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.kan-search-input:focus {
+    border-color: rgba(200, 80, 200, 0.6);
+    background: rgba(26, 26, 36, 0.9);
+    box-shadow: 0 0 0 4px rgba(200, 80, 200, 0.1);
+    outline: none;
+}
+
+/* Chat Items */
+.kan-chat-list-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.kan-chat-list-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.kan-chat-list-scroll::-webkit-scrollbar-track {
+    background: rgba(200, 80, 200, 0.05);
+}
+
+.kan-chat-list-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c850c8 0%, #8b008b 100%);
+    border-radius: 3px;
+}
+
+.kan-chat-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 6px;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.kan-chat-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(200, 80, 200, 0.1) 0%, rgba(139, 0, 139, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.kan-chat-item:hover::before {
+    opacity: 1;
+}
+
+.kan-chat-item:hover {
+    transform: translateX(4px);
+    border-color: rgba(200, 80, 200, 0.3);
+    box-shadow: 
+        0 4px 12px rgba(200, 80, 200, 0.15),
+        inset 0 0 0 1px rgba(200, 80, 200, 0.1);
+}
+
+.kan-chat-item.active {
+    background: linear-gradient(135deg, rgba(200, 80, 200, 0.15) 0%, rgba(139, 0, 139, 0.15) 100%);
+    border-color: rgba(200, 80, 200, 0.5);
+    box-shadow: 
+        0 4px 16px rgba(200, 80, 200, 0.2),
+        inset 0 0 0 1px rgba(200, 80, 200, 0.2);
+}
+
+.kan-chat-avatar-wrapper {
+    position: relative;
+}
+
+.kan-chat-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+    color: white;
+    box-shadow: 
+        0 4px 12px rgba(200, 80, 200, 0.3),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.kan-chat-item:hover .kan-chat-avatar {
+    transform: scale(1.05);
+    box-shadow: 
+        0 6px 16px rgba(200, 80, 200, 0.4),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.kan-online-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    background: #00ff88;
+    border-radius: 50%;
+    border: 3px solid rgba(10, 10, 15, 0.95);
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+    animation: pulse-online 2s infinite;
+}
+
+@keyframes pulse-online {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(0.95); }
+}
+
+.kan-chat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.kan-chat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.kan-chat-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kan-chat-time {
+    font-size: 12px;
+    color: rgba(176, 176, 192, 0.7);
+}
+
+.kan-chat-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.kan-chat-preview {
+    font-size: 13px;
+    color: rgba(176, 176, 192, 0.8);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.kan-chat-badge {
+    min-width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    padding: 0 6px;
+    box-shadow: 0 2px 8px rgba(200, 80, 200, 0.4);
+}
+
+/* ============================================================================
+   CHAT CONTAINER - ULTRA MODERN
+   ============================================================================ */
+.kan-chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: rgba(13, 13, 19, 0.95);
+    backdrop-filter: blur(20px);
+    position: relative;
+}
+
+/* Chat Header */
+.kan-chat-header {
+    padding: 16px 24px;
+    background: linear-gradient(180deg, rgba(20, 20, 30, 0.9) 0%, rgba(13, 13, 19, 0.7) 100%);
+    border-bottom: 1px solid rgba(200, 80, 200, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+}
+
+.kan-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.kan-header-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(200, 80, 200, 0.3);
+}
+
+.kan-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.kan-header-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.kan-header-status {
+    font-size: 13px;
+    color: #00ff88;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kan-header-status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #00ff88;
+    border-radius: 50%;
+    animation: pulse-online 2s infinite;
+}
+
+.kan-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.kan-header-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(200, 80, 200, 0.1);
+    border: 1px solid rgba(200, 80, 200, 0.2);
+    border-radius: 10px;
+    color: rgba(200, 80, 200, 0.8);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.kan-header-btn:hover {
+    background: linear-gradient(135deg, rgba(200, 80, 200, 0.2) 0%, rgba(139, 0, 139, 0.2) 100%);
+    border-color: rgba(200, 80, 200, 0.4);
+    color: #c850c8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(200, 80, 200, 0.2);
+}
+
+/* ============================================================================
+   MESSAGES AREA - ADVANCED
+   ============================================================================ */
+.kan-messages-area {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: 
+        radial-gradient(circle at 50% 0%, rgba(200, 80, 200, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(139, 0, 139, 0.02) 0%, transparent 50%);
+}
+
+.kan-messages-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.kan-messages-area::-webkit-scrollbar-track {
+    background: rgba(200, 80, 200, 0.05);
+}
+
+.kan-messages-area::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c850c8 0%, #8b008b 100%);
+    border-radius: 4px;
+}
+
+/* Message Bubbles */
+.kan-message {
+    display: flex;
+    gap: 12px;
+    max-width: 70%;
+    animation: slideIn 0.3s ease;
+    position: relative;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.kan-message.kan-sent {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.kan-message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(200, 80, 200, 0.3);
+}
+
+.kan-message-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kan-message-bubble {
+    background: rgba(26, 26, 36, 0.8);
+    border: 1px solid rgba(200, 80, 200, 0.15);
+    padding: 14px 18px;
+    border-radius: 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #ffffff;
+    position: relative;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 2px 12px rgba(0, 0, 0, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.kan-message-bubble:hover {
+    border-color: rgba(200, 80, 200, 0.3);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.kan-message.kan-sent .kan-message-bubble {
+    background: linear-gradient(135deg, rgba(200, 80, 200, 0.25) 0%, rgba(139, 0, 139, 0.25) 100%);
+    border-color: rgba(200, 80, 200, 0.3);
+    box-shadow: 
+        0 2px 12px rgba(200, 80, 200, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.kan-message.kan-sent .kan-message-bubble:hover {
+    border-color: rgba(200, 80, 200, 0.5);
+    box-shadow: 
+        0 4px 16px rgba(200, 80, 200, 0.3),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.kan-message-text {
+    word-wrap: break-word;
+}
+
+.kan-message-time {
+    font-size: 11px;
+    color: rgba(176, 176, 192, 0.6);
+    padding: 0 4px;
+}
+
+.kan-message.kan-sent .kan-message-time {
+    text-align: right;
+}
+
+/* Message Actions */
+.kan-message-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+.kan-message:hover .kan-message-actions {
+    opacity: 1;
+}
+
+.kan-message-action-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.kan-message-action-btn:hover {
+    background: rgba(200, 80, 200, 0.3);
+    border-color: rgba(200, 80, 200, 0.5);
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* ============================================================================
+   INPUT AREA - ULTRA MODERN
+   ============================================================================ */
+.kan-input-area {
+    padding: 20px 24px;
+    background: linear-gradient(0deg, rgba(20, 20, 30, 0.9) 0%, rgba(13, 13, 19, 0.7) 100%);
+    border-top: 1px solid rgba(200, 80, 200, 0.15);
+    backdrop-filter: blur(20px);
+}
+
+.kan-input-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    background: rgba(26, 26, 36, 0.8);
+    border: 1.5px solid rgba(200, 80, 200, 0.2);
+    border-radius: 16px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+}
+
+.kan-input-wrapper:focus-within {
+    border-color: rgba(200, 80, 200, 0.5);
+    background: rgba(26, 26, 36, 0.95);
+    box-shadow: 
+        0 0 0 4px rgba(200, 80, 200, 0.1),
+        0 4px 20px rgba(200, 80, 200, 0.15);
+}
+
+.kan-input-btn {
+    width: 36px;
+    height: 36px;
+    background: rgba(200, 80, 200, 0.1);
+    border: 1px solid rgba(200, 80, 200, 0.2);
+    border-radius: 10px;
+    color: rgba(200, 80, 200, 0.8);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.kan-input-btn:hover {
+    background: linear-gradient(135deg, rgba(200, 80, 200, 0.2) 0%, rgba(139, 0, 139, 0.2) 100%);
+    border-color: rgba(200, 80, 200, 0.4);
+    color: #c850c8;
+    transform: scale(1.05);
+}
+
+.kan-message-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 14.5px;
+    outline: none;
+    resize: none;
+    min-height: 24px;
+    max-height: 120px;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.kan-message-input::placeholder {
+    color: rgba(176, 176, 192, 0.5);
+}
+
+.kan-send-btn {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(200, 80, 200, 0.3);
+}
+
+.kan-send-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(200, 80, 200, 0.5);
+}
+
+.kan-send-btn:active {
+    transform: translateY(0) scale(0.95);
+}
+
+/* Welcome Screen */
+.kan-welcome-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: rgba(176, 176, 192, 0.6);
+}
+
+.kan-welcome-screen i {
+    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.3;
+}
+
+.kan-welcome-text {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 768px) {
+    .kan-chat-list {
+        width: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 10;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .kan-chat-list.active {
+        transform: translateX(0);
+    }
+
+    .kan-message {
+        max-width: 85%;
+    }
+}

@@ -1,0 +1,28 @@
+/* src/index.css */
+@import url('https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
+
+/* Import your original CSS — NOW THEY EXIST */
+@import './main.css';
+@import './trial.css';
+@import './social.css';
+@import './community.css';
+@import './message.css';
+@import './account.css';
+@import './background.css';
+
+/* Critical fixes */
+* { box-sizing: border-box; }
+body, html, #root, .app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 20px #0ff; }
+  to { text-shadow: 0 0 60px #0ff, 0 0 100px #0ff; }
+}
