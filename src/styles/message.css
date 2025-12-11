@@ -1,657 +1,1927 @@
 /* ============================================================================
-   ADVANCED MESSAGES SECTION - ULTRA MODERN DESIGN
+   KANEKT MESSAGES SECTION - COMPLETE STYLES
+   Author: Kanekt Team
+   Last Updated: 2025
    ============================================================================ */
 
 /* ============================================================================
-   BASE LAYOUT
+   1. CSS VARIABLES & THEME CONFIGURATION
    ============================================================================ */
-.messages-layout {
-    display: flex;
-    height: calc(100vh - 60px);
-    background: linear-gradient(135deg, #0a0a0f 0%, #13131a 100%);
-    position: relative;
-    overflow: hidden;
+
+:root {
+  /* Message Colors */
+  --msg-primary: #c850c8;
+  --msg-primary-dark: #8b008b;
+  --msg-accent: #00ff88;
+  --msg-danger: #ff6b6b;
+  --msg-warning: #ffa500;
+  --msg-burst-gold: #ffd700;
 }
 
-.messages-layout::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-        radial-gradient(circle at 20% 50%, rgba(200, 80, 200, 0.03) 0%, transparent 50%),
-        radial-gradient(circle at 80% 50%, rgba(139, 0, 139, 0.03) 0%, transparent 50%);
-    pointer-events: none;
+/* Dark Theme Variables */
+.theme-dark {
+  --bg-main: #0a0a0f;
+  --bg-alt: #13131a;
+  --surface: rgba(10, 10, 15, 0.95);
+  --surface-alt: rgba(26, 26, 36, 0.8);
+  --text: #ffffff;
+  --text-dim: rgba(176, 176, 192, 0.8);
+  --border: rgba(200, 80, 200, 0.15);
+}
+
+/* Light Theme Variables */
+.theme-light {
+  --bg-main: #f5f5f7;
+  --bg-alt: #ffffff;
+  --surface: rgba(255, 255, 255, 0.98);
+  --surface-alt: rgba(245, 245, 247, 0.95);
+  --text: #1d1d1f;
+  --text-dim: #86868b;
+  --border: rgba(200, 80, 200, 0.2);
 }
 
 /* ============================================================================
-   CHAT LIST SIDEBAR - REDESIGNED
+   2. GLOBAL ANIMATIONS
    ============================================================================ */
-.kan-chat-list {
-    width: 360px;
-    background: rgba(10, 10, 15, 0.95);
-    backdrop-filter: blur(20px);
-    border-right: 1px solid rgba(200, 80, 200, 0.15);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+
+@keyframes slideIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
 }
 
-/* Search Panel */
-.kan-search-panel {
-    padding: 8px;
-    background: linear-gradient(180deg, rgba(20, 20, 30, 0.8) 0%, transparent 100%);
-    border-bottom: 1px solid rgba(200, 80, 200, 0.1);
+@keyframes slideDown {
+  from { 
+    opacity: 0; 
+    transform: translateY(-8px) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
 }
 
-.kan-search-wrapper {
-    position: relative;
+@keyframes slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(8px) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
 }
 
-.kan-search-icon {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: rgba(200, 80, 200, 0.6);
-    font-size: 18px;
-    z-index: 1;
-}
-
-.kan-search-input {
-    width: 100%;
-    background: rgba(26, 26, 36, 0.6);
-    border: 1.5px solid rgba(200, 80, 200, 0.2);
-    color: #ffffff;
-    padding: 8px 8px 8px 48px;
-    border-radius: 12px;
-    font-size: 14px;
-    transition: all 0.3s ease;
-}
-
-.kan-search-input:focus {
-    border-color: rgba(200, 80, 200, 0.6);
-    background: rgba(26, 26, 36, 0.9);
-    box-shadow: 0 0 0 4px rgba(200, 80, 200, 0.1);
-    outline: none;
-}
-
-/* Chat Items */
-.kan-chat-list-scroll {
-    flex: 1;
-    overflow-y: auto;
-    padding: 8px;
-}
-
-.kan-chat-list-scroll::-webkit-scrollbar {
-    width: 6px;
-}
-
-.kan-chat-list-scroll::-webkit-scrollbar-track {
-    background: rgba(200, 80, 200, 0.05);
-}
-
-.kan-chat-list-scroll::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #c850c8 0%, #8b008b 100%);
-    border-radius: 3px;
-}
-
-.kan-chat-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    margin-bottom: 6px;
-    border: 1px solid transparent;
-    position: relative;
-    overflow: hidden;
-}
-
-.kan-chat-item::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(200, 80, 200, 0.1) 0%, rgba(139, 0, 139, 0.1) 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.kan-chat-item:hover::before {
-    opacity: 1;
-}
-
-.kan-chat-item:hover {
-    transform: translateX(4px);
-    border-color: rgba(200, 80, 200, 0.3);
-    box-shadow: 
-        0 4px 12px rgba(200, 80, 200, 0.15),
-        inset 0 0 0 1px rgba(200, 80, 200, 0.1);
-}
-
-.kan-chat-item.active {
-    background: linear-gradient(135deg, rgba(200, 80, 200, 0.15) 0%, rgba(139, 0, 139, 0.15) 100%);
-    border-color: rgba(200, 80, 200, 0.5);
-    box-shadow: 
-        0 4px 16px rgba(200, 80, 200, 0.2),
-        inset 0 0 0 1px rgba(200, 80, 200, 0.2);
-}
-
-.kan-chat-avatar-wrapper {
-    position: relative;
-}
-
-.kan-chat-avatar {
-    width: 52px;
-    height: 52px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 20px;
-    color: white;
-    box-shadow: 
-        0 4px 12px rgba(200, 80, 200, 0.3),
-        inset 0 0 0 2px rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
-}
-
-.kan-chat-item:hover .kan-chat-avatar {
-    transform: scale(1.05);
-    box-shadow: 
-        0 6px 16px rgba(200, 80, 200, 0.4),
-        inset 0 0 0 2px rgba(255, 255, 255, 0.2);
-}
-
-.kan-online-indicator {
-    position: absolute;
-    bottom: 2px;
-    right: 2px;
-    width: 14px;
-    height: 14px;
-    background: #00ff88;
-    border-radius: 50%;
-    border: 3px solid rgba(10, 10, 15, 0.95);
-    box-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
-    animation: pulse-online 2s infinite;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes pulse-online {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.7; transform: scale(0.95); }
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+  50% { 
+    opacity: 0.7; 
+    transform: scale(0.9); 
+  }
 }
 
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   3. BASE LAYOUT
+   ============================================================================ */
+
+.messages-layout {
+  display: flex;
+  height: calc(100vh - 60px);
+  background: var(--bg-main);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+/* ============================================================================
+   4. CHAT LIST SIDEBAR
+   ============================================================================ */
+
+/* 4.1 Chat List Container */
+.kan-chat-list {
+  width: 360px;
+  background: var(--surface);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 10;
+}
+
+/* 4.2 Search Panel */
+.kan-search-panel {
+  padding: 12px;
+  background: linear-gradient(180deg, rgba(20, 20, 30, 0.8) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.theme-light .kan-search-panel {
+  background: linear-gradient(180deg, rgba(245, 245, 247, 0.9) 0%, transparent 100%);
+}
+
+.kan-search-wrapper {
+  position: relative;
+}
+
+.kan-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(200, 80, 200, 0.6);
+  font-size: 16px;
+  transition: color 0.3s ease;
+  pointer-events: none;
+}
+
+.kan-search-input {
+  width: 100%;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 10px 10px 10px 42px;
+  border-radius: 14px;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kan-search-input:focus {
+  border-color: var(--msg-primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(200, 80, 200, 0.1);
+  outline: none;
+}
+
+/* 4.3 Chat List Scroll Area */
+.kan-chat-list-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 80, 200, 0.3) transparent;
+}
+
+.kan-chat-list-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.kan-chat-list-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--msg-primary), var(--msg-primary-dark));
+  border-radius: 3px;
+}
+
+/* 4.4 Chat Items */
+.kan-chat-item {
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 6px;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: visible;
+}
+
+.kan-chat-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  flex: 1;
+  border-radius: 14px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.kan-chat-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(200, 80, 200, 0.08), rgba(139, 0, 139, 0.08));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.kan-chat-item:hover::before {
+  opacity: 1;
+}
+
+.kan-chat-item:hover {
+  border-color: rgba(200, 80, 200, 0.3);
+  box-shadow: 0 4px 12px rgba(200, 80, 200, 0.3);
+}
+
+.kan-chat-item.active {
+  background: linear-gradient(135deg, rgba(200, 80, 200, 0.15), rgba(139, 0, 139, 0.15));
+  border-color: var(--msg-primary);
+  box-shadow: 0 4px 16px rgba(200, 80, 200, 0.25);
+}
+
+/* 4.5 Chat Item - Hide Button */
+.hide-chat-btn {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background: var(--msg-danger);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.kan-chat-item:hover .hide-chat-btn {
+  opacity: 1;
+}
+
+.hide-chat-btn:hover {
+  transform: translateY(-50%) scale(1.15) rotate(90deg);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}
+
+/* 4.6 Chat Item - Avatar */
+.kan-chat-avatar-wrapper {
+  position: relative;
+  background: linear-gradient(135deg, var(--msg-primary), var(--msg-primary-dark));
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(200, 80, 200, 0.2);
+  width: 44px;
+  height: 44px;
+}
+
+.kan-chat-avatar-wrapper:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(200, 80, 200, 0.3);
+}
+
+.kan-online-indicator {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--msg-accent);
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 8px var(--msg-accent);
+  animation: pulse-online 2s infinite;
+}
+
+/* 4.7 Chat Item - Info Section */
 .kan-chat-info {
-    flex: 1;
-    min-width: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .kan-chat-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
 }
 
 .kan-chat-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: #ffffff;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.3s ease;
 }
 
 .kan-chat-time {
-    font-size: 12px;
-    color: rgba(176, 176, 192, 0.7);
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
 }
 
 .kan-chat-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
 }
 
 .kan-chat-preview {
-    font-size: 13px;
-    color: rgba(176, 176, 192, 0.8);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    flex: 1;
+  font-size: 12px;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.sent-indicator {
+  font-weight: 600;
 }
 
 .kan-chat-badge {
-    min-width: 22px;
-    height: 22px;
-    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-    color: white;
-    padding: 0 6px;
-    box-shadow: 0 2px 8px rgba(200, 80, 200, 0.4);
+  min-width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, var(--msg-primary), var(--msg-primary-dark));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  padding: 0 6px;
+  box-shadow: 0 2px 8px rgba(200, 80, 200, 0.4);
 }
 
 /* ============================================================================
-   CHAT CONTAINER - ULTRA MODERN
+   5. CHAT CONTAINER (MAIN CHAT AREA)
    ============================================================================ */
+
+/* 5.1 Chat Container Base */
 .kan-chat-container {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    background: rgba(13, 13, 19, 0.95);
-    backdrop-filter: blur(20px);
-    position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
 }
 
-/* Chat Header */
+/* 5.2 Chat Header */
 .kan-chat-header {
-    padding: 16px 24px;
-    background: linear-gradient(180deg, rgba(20, 20, 30, 0.9) 0%, rgba(13, 13, 19, 0.7) 100%);
-    border-bottom: 1px solid rgba(200, 80, 200, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.mobile-back-btn {
+  background: rgba(200, 80, 200, 0.1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  color: var(--msg-primary);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mobile-back-btn:hover {
+  background: var(--msg-primary);
+  color: white;
+  transform: translateX(-2px);
+  box-shadow: 0 4px 12px rgba(200, 80, 200, 0.3);
 }
 
 .kan-header-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
 }
 
 .kan-header-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 18px;
-    color: white;
-    box-shadow: 0 4px 12px rgba(200, 80, 200, 0.3);
+  position: relative;
+  background: linear-gradient(135deg, var(--msg-primary), var(--msg-primary-dark));
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(200, 80, 200, 0.2);
+  width: 44px;
+  height: 44px;
+}
+
+.kan-header-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(200, 80, 200, 0.3);
 }
 
 .kan-header-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .kan-header-name {
-    font-size: 16px;
-    font-weight: 600;
-    color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .kan-header-status {
-    font-size: 13px;
-    color: #00ff88;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.kan-header-status::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: #00ff88;
-    border-radius: 50%;
-    animation: pulse-online 2s infinite;
+.online-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--msg-accent);
+  border-radius: 50%;
+  animation: pulse-online 2s infinite;
 }
 
 .kan-header-actions {
-    display: flex;
-    gap: 8px;
+  display: flex;
+  gap: 6px;
 }
 
 .kan-header-btn {
-    width: 40px;
-    height: 40px;
-    background: rgba(200, 80, 200, 0.1);
-    border: 1px solid rgba(200, 80, 200, 0.2);
-    border-radius: 10px;
-    color: rgba(200, 80, 200, 0.8);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    transition: all 0.3s ease;
+  width: 36px;
+  height: 36px;
+  background: rgba(200, 80, 200, 0.1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--msg-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s ease;
 }
 
 .kan-header-btn:hover {
-    background: linear-gradient(135deg, rgba(200, 80, 200, 0.2) 0%, rgba(139, 0, 139, 0.2) 100%);
-    border-color: rgba(200, 80, 200, 0.4);
-    color: #c850c8;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(200, 80, 200, 0.2);
+  background: var(--msg-primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(200, 80, 200, 0.3);
+}
+
+/* 5.3 Chat Menu Dropdown */
+.chat-menu-dropdown {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  z-index: 100;
+  min-width: 180px;
+  animation: slideDown 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(20px);
+}
+
+.chat-menu-dropdown button {
+  background: none;
+  border: none;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  color: var(--text);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.chat-menu-dropdown button i {
+  width: 18px;
+  text-align: center;
+}
+
+.chat-menu-dropdown button:hover {
+  background: rgba(200, 80, 200, 0.1);
+}
+
+.chat-menu-dropdown button.danger {
+  color: var(--msg-danger);
+}
+
+.chat-menu-dropdown button.danger:hover {
+  background: rgba(255, 107, 107, 0.1);
 }
 
 /* ============================================================================
-   MESSAGES AREA - ADVANCED
+   6. MESSAGES AREA
    ============================================================================ */
+
+/* 6.1 Messages Container */
 .kan-messages-area {
-    flex: 1;
-    padding: 24px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    background: 
-        radial-gradient(circle at 50% 0%, rgba(200, 80, 200, 0.02) 0%, transparent 50%),
-        radial-gradient(circle at 50% 100%, rgba(139, 0, 139, 0.02) 0%, transparent 50%);
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-main);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 80, 200, 0.3) transparent;
 }
 
 .kan-messages-area::-webkit-scrollbar {
-    width: 8px;
-}
-
-.kan-messages-area::-webkit-scrollbar-track {
-    background: rgba(200, 80, 200, 0.05);
+  width: 6px;
 }
 
 .kan-messages-area::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #c850c8 0%, #8b008b 100%);
-    border-radius: 4px;
+  background: linear-gradient(180deg, var(--msg-primary), var(--msg-primary-dark));
+  border-radius: 3px;
 }
 
-/* Message Bubbles */
+/* 6.2 Individual Message */
 .kan-message {
-    display: flex;
-    gap: 12px;
-    max-width: 70%;
-    animation: slideIn 0.3s ease;
-    position: relative;
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  display: flex;
+  gap: 8px;
+  max-width: 75%;
+  animation: slideIn 0.3s ease;
+  position: relative;
+  align-self: flex-start;
 }
 
 .kan-message.kan-sent {
-    align-self: flex-end;
-    flex-direction: row-reverse;
+  align-self: flex-end;
+  flex-direction: row-reverse;
 }
 
 .kan-message-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    font-size: 14px;
-    color: white;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(200, 80, 200, 0.3);
+  position: relative;
+  background: linear-gradient(135deg, var(--msg-primary), var(--msg-primary-dark));
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(200, 80, 200, 0.2);
+  width: 32px;
+  height: 32px;
+}
+
+.kan-message-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(200, 80, 200, 0.3);
 }
 
 .kan-message-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  max-width: 100%;
 }
 
+/* 6.3 Reply Context */
+.message-reply-context {
+  background: rgba(200, 80, 200, 0.1);
+  border-left: 3px solid var(--msg-primary);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.message-reply-context i {
+  color: var(--msg-primary);
+  font-size: 12px;
+}
+
+/* 6.4 Message Bubble */
 .kan-message-bubble {
-    background: rgba(26, 26, 36, 0.8);
-    border: 1px solid rgba(200, 80, 200, 0.15);
-    padding: 14px 18px;
-    border-radius: 18px;
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: #ffffff;
-    position: relative;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
-    box-shadow: 
-        0 2px 12px rgba(0, 0, 0, 0.2),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-}
-
-.kan-message-bubble:hover {
-    border-color: rgba(200, 80, 200, 0.3);
-    box-shadow: 
-        0 4px 16px rgba(0, 0, 0, 0.3),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  position: relative;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  max-width: 100%;
 }
 
 .kan-message.kan-sent .kan-message-bubble {
-    background: linear-gradient(135deg, rgba(200, 80, 200, 0.25) 0%, rgba(139, 0, 139, 0.25) 100%);
-    border-color: rgba(200, 80, 200, 0.3);
-    box-shadow: 
-        0 2px 12px rgba(200, 80, 200, 0.2),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  border-radius: 16px 16px 4px 16px;
+  background: linear-gradient(135deg, rgba(200, 80, 200, 0.2), rgba(139, 0, 139, 0.2));
+  border-color: rgba(200, 80, 200, 0.3);
 }
 
-.kan-message.kan-sent .kan-message-bubble:hover {
-    border-color: rgba(200, 80, 200, 0.5);
-    box-shadow: 
-        0 4px 16px rgba(200, 80, 200, 0.3),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+.theme-light .kan-message-bubble {
+  background: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.kan-message-bubble:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .kan-message-text {
-    word-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  white-space: pre-wrap;
 }
 
+.edited-label {
+  font-size: 10px;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-left: 6px;
+}
+
+.embedded-gif,
+.embedded-meme {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+/* 6.5 Message Time & Read Receipt */
 .kan-message-time {
-    font-size: 11px;
-    color: rgba(176, 176, 192, 0.6);
-    padding: 0 4px;
+  font-size: 10px;
+  color: var(--text-dim);
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .kan-message.kan-sent .kan-message-time {
-    text-align: right;
+  justify-content: flex-end;
 }
 
-/* Message Actions */
-.kan-message-actions {
-    display: flex;
-    gap: 4px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    position: absolute;
-    top: 8px;
-    right: 8px;
+.read-receipt {
+  font-size: 12px;
+  transition: color 0.3s ease;
 }
 
-.kan-message:hover .kan-message-actions {
-    opacity: 1;
+.read-receipt.read {
+  color: var(--msg-accent);
 }
 
-.kan-message-action-btn {
-    width: 28px;
-    height: 28px;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    color: rgba(255, 255, 255, 0.7);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    transition: all 0.2s ease;
+.read-receipt:not(.read) {
+  color: var(--text-dim);
 }
 
-.kan-message-action-btn:hover {
-    background: rgba(200, 80, 200, 0.3);
-    border-color: rgba(200, 80, 200, 0.5);
-    color: #ffffff;
-    transform: scale(1.1);
+/* 6.6 Message Reactions */
+.message-reactions {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 4px 6px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  flex-wrap: wrap;
+}
+
+.reaction-emoji {
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: rgba(200, 80, 200, 0.1);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.reaction-emoji:hover { 
+  transform: scale(1.15);
+  background: rgba(200, 80, 200, 0.3);
+}
+
+/* 6.7 Message Options Button */
+.kan-message-dots-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+}
+
+.kan-message:hover .kan-message-dots-btn {
+  display: flex;
+}
+
+.kan-message-dots-btn:hover {
+  background: var(--msg-primary);
+  transform: rotate(90deg);
+}
+
+/* 6.8 Message Action Menu */
+.message-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  z-index: 100;
+  min-width: 130px;
+  animation: slideDown 0.2s ease;
+  backdrop-filter: blur(20px);
+  margin-top: 4px;
+}
+
+.message-menu button {
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.message-menu button:hover {
+  background: rgba(200, 80, 200, 0.1);
+}
+
+.message-menu button.danger {
+  color: var(--msg-danger);
+}
+
+.message-menu button.danger:hover {
+  background: rgba(255, 107, 107, 0.1);
+}
+
+/* 6.9 Reaction Picker */
+.reaction-picker {
+  position: fixed;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  animation: slideUp 0.2s ease;
+  backdrop-filter: blur(20px);
+}
+
+.reaction-picker button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.reaction-picker button:hover {
+  background: rgba(200, 80, 200, 0.1);
+  transform: scale(1.2);
 }
 
 /* ============================================================================
-   INPUT AREA - ULTRA MODERN
+   7. INPUT AREA
    ============================================================================ */
+
+/* 7.1 Input Area Container */
 .kan-input-area {
-    padding: 20px 24px;
-    background: linear-gradient(0deg, rgba(20, 20, 30, 0.9) 0%, rgba(13, 13, 19, 0.7) 100%);
-    border-top: 1px solid rgba(200, 80, 200, 0.15);
-    backdrop-filter: blur(20px);
+  padding: 12px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+}
+
+/* 7.2 Context Bar (Reply/Edit) */
+.input-context-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(200, 80, 200, 0.1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  animation: slideDown 0.2s ease;
+}
+
+.context-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.context-info i {
+  color: var(--msg-primary);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.context-info span {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.context-preview {
+  color: var(--text-dim);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+
+.cancel-context-btn {
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+  border-radius: 50%;
+  color: var(--msg-danger);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.cancel-context-btn:hover {
+  background: var(--msg-danger);
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* 7.3 Input Row */
+.kan-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
 }
 
 .kan-input-wrapper {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
-    background: rgba(26, 26, 36, 0.8);
-    border: 1.5px solid rgba(200, 80, 200, 0.2);
-    border-radius: 16px;
-    padding: 12px 16px;
-    transition: all 0.3s ease;
+  flex: 1;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 14px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  max-height: 120px;
 }
 
 .kan-input-wrapper:focus-within {
-    border-color: rgba(200, 80, 200, 0.5);
-    background: rgba(26, 26, 36, 0.95);
-    box-shadow: 
-        0 0 0 4px rgba(200, 80, 200, 0.1),
-        0 4px 20px rgba(200, 80, 200, 0.15);
-}
-
-.kan-input-btn {
-    width: 36px;
-    height: 36px;
-    background: rgba(200, 80, 200, 0.1);
-    border: 1px solid rgba(200, 80, 200, 0.2);
-    border-radius: 10px;
-    color: rgba(200, 80, 200, 0.8);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-}
-
-.kan-input-btn:hover {
-    background: linear-gradient(135deg, rgba(200, 80, 200, 0.2) 0%, rgba(139, 0, 139, 0.2) 100%);
-    border-color: rgba(200, 80, 200, 0.4);
-    color: #c850c8;
-    transform: scale(1.05);
+  border-color: var(--msg-primary);
+  box-shadow: 0 0 0 3px rgba(200, 80, 200, 0.1);
 }
 
 .kan-message-input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    font-size: 14.5px;
-    outline: none;
-    resize: none;
-    min-height: 24px;
-    max-height: 120px;
-    font-family: inherit;
-    line-height: 1.5;
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  resize: none;
+  min-height: 22px;
+  max-height: 100px;
+  font-family: inherit;
+  line-height: 1.4;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.kan-message-input::-webkit-scrollbar {
+  display: none;
 }
 
 .kan-message-input::placeholder {
-    color: rgba(176, 176, 192, 0.5);
+  color: var(--text-dim);
 }
 
+/* 7.4 Attach Button */
+.kan-attach-btn {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--msg-primary), var(--msg-primary-dark));
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(200, 80, 200, 0.3);
+}
+
+.kan-attach-btn:hover {
+  transform: scale(1.1) rotate(45deg);
+  box-shadow: 0 6px 16px rgba(200, 80, 200, 0.4);
+}
+
+/* 7.5 Attach Menu */
+.attach-menu {
+  position: absolute;
+  bottom: 54px;
+  left: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  z-index: 100;
+  min-width: 150px;
+  animation: slideUp 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(20px);
+}
+
+.attach-menu button {
+  background: none;
+  border: none;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.attach-menu button i {
+  width: 18px;
+  text-align: center;
+  color: var(--msg-primary);
+}
+
+.attach-menu button:hover {
+  background: rgba(200, 80, 200, 0.1);
+}
+
+/* 7.6 Send Button */
 .kan-send-btn {
-    width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
-    border: none;
-    border-radius: 12px;
-    color: white;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(200, 80, 200, 0.3);
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--msg-primary), var(--msg-primary-dark));
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(200, 80, 200, 0.3);
 }
 
-.kan-send-btn:hover {
-    transform: translateY(-2px) scale(1.05);
-    box-shadow: 0 6px 20px rgba(200, 80, 200, 0.5);
+.kan-send-btn:hover:not(:disabled) {
+  transform: scale(1.1) rotate(360deg);
+  box-shadow: 0 6px 16px rgba(200, 80, 200, 0.4);
 }
 
-.kan-send-btn:active {
-    transform: translateY(0) scale(0.95);
-}
-
-/* Welcome Screen */
-.kan-welcome-screen {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    color: rgba(176, 176, 192, 0.6);
-}
-
-.kan-welcome-screen i {
-    background: linear-gradient(135deg, #c850c8 0%, #8b008b 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    opacity: 0.3;
-}
-
-.kan-welcome-text {
-    font-size: 18px;
-    font-weight: 500;
+.kan-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: rgba(200, 80, 200, 0.3);
 }
 
 /* ============================================================================
-   RESPONSIVE
+   8. AVATARS & BADGES
    ============================================================================ */
-@media (max-width: 768px) {
-    .kan-chat-list {
-        width: 100%;
-        position: absolute;
-        left: 0;
-        top: 0;
-        z-index: 10;
-        transform: translateX(-100%);
-        transition: transform 0.3s ease;
-    }
 
-    .kan-chat-list.active {
-        transform: translateX(0);
-    }
-
-    .kan-message {
-        max-width: 85%;
-    }
+/* 8.1 Avatar Wrapper */
+.avatar-wrapper {
+  position: relative;
+  background: linear-gradient(135deg, var(--msg-primary), var(--msg-primary-dark));
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(200, 80, 200, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+.avatar-wrapper:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(200, 80, 200, 0.3);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  width: 100%;
+  height: 100%;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* 8.2 Avatar Sizes */
+.avatar-wrapper.small { 
+  width: 32px; 
+  height: 32px; 
+  font-size: 14px; 
+}
+
+.avatar-wrapper.medium { 
+  width: 44px; 
+  height: 44px; 
+  font-size: 16px; 
+}
+
+.avatar-wrapper.large { 
+  width: 100px; 
+  height: 100px; 
+  font-size: 40px; 
+}
+
+/* 8.3 Verified Badge */
+.verified-badge {
+  color: #1da1f2;
+  font-size: 14px;
+}
+
+/* ============================================================================
+   9. MODALS & OVERLAYS
+   ============================================================================ */
+
+/* 9.1 Media Picker (GIF/Meme) */
+.media-picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease;
+}
+
+.media-picker {
+  width: 90%;
+  max-width: 600px;
+  height: 80%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  animation: slideDown 0.3s ease;
+}
+
+.media-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.media-picker-header h3 {
+  font-size: 18px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.close-picker-btn {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+  border-radius: 50%;
+  color: var(--msg-danger);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.close-picker-btn:hover {
+  background: var(--msg-danger);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.media-search-input {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.media-search-input:focus {
+  border-color: var(--msg-primary);
+  box-shadow: 0 0 0 3px rgba(200, 80, 200, 0.1);
+  outline: none;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.media-item {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.media-item:hover { 
+  transform: scale(1.05);
+  border-color: var(--msg-primary);
+  box-shadow: 0 4px 16px rgba(200, 80, 200, 0.3);
+}
+
+/* 9.2 Call Modal */
+.call-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(20px);
+  animation: fadeIn 0.3s ease;
+}
+
+.call-modal {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 40px 24px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  animation: slideDown 0.3s ease;
+}
+
+.call-header {
+  margin-bottom: 40px;
+}
+
+.call-avatar {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.call-timer {
+  font-size: 24px;
+  color: var(--msg-accent);
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+.call-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.call-icon {
+  font-size: 48px;
+  color: var(--msg-primary);
+}
+
+.call-controls {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+
+.call-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.call-btn:hover {
+  transform: scale(1.1);
+}
+
+.call-btn.accept {
+  background: var(--msg-accent);
+  color: white;
+}
+
+.call-btn.decline,
+.call-btn.end {
+  background: var(--msg-danger);
+  color: white;
+}
+
+.call-btn.mute,
+.call-btn.speaker {
+  background: rgba(200, 80, 200, 0.2);
+  color: white;
+  border: 2px solid rgba(200, 80, 200, 0.4);
+}
+
+/* 9.3 Video Call Modal */
+.video-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(20px);
+  animation: fadeIn 0.3s ease;
+}
+
+.video-modal {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 24px;
+  width: 800px;
+  height: 600px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  animation: slideDown 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-header {
+  text-align: center;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.video-container {
+  flex: 1;
+  position: relative;
+  background: black;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: white;
+}
+
+.video-placeholder.remote {
+  width: 100%;
+  height: 100%;
+}
+
+.video-placeholder.local {
+  position: absolute;
+  width: 120px;
+  height: 160px;
+  bottom: 20px;
+  right: 20px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.video-controls {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.video-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.video-btn:hover {
+  transform: scale(1.1);
+}
+
+.video-btn.accept {
+  background: var(--msg-accent);
+}
+
+.video-btn.decline,
+.video-btn.end {
+  background: var(--msg-danger);
+}
+
+.video-btn.mute,
+.video-btn.mic,
+.video-btn.switch {
+  background: rgba(200, 80, 200, 0.2);
+  border: 2px solid rgba(200, 80, 200, 0.4);
+}
+
+/* ============================================================================
+   10. EMPTY STATES & WELCOME SCREEN
+   ============================================================================ */
+
+/* 10.1 Welcome Screen */
+.kan-welcome-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 40px;
+}
+
+.kan-welcome-icon {
+  font-size: 80px;
+  background: linear-gradient(135deg, var(--msg-primary), var(--msg-primary-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 10.2 Empty States */
+.messages-empty,
+.messages-empty-chat {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 40px 20px;
+}
+
+.messages-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--text-dim);
+  min-height: 200px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(200, 80, 200, 0.1);
+  border-top: 3px solid var(--msg-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.empty-chat-avatar {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, var(--msg-primary), var(--msg-primary-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: white;
+  box-shadow: 0 8px 24px rgba(200, 80, 200, 0.3);
+}
+
+/* ============================================================================
+   11. TOASTS & NOTIFICATIONS
+   ============================================================================ */
+
+.toasts-container {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+}
+
+.toast-glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  animation: slideIn 0.3s ease;
+  backdrop-filter: blur(20px);
+  border-left: 4px solid var(--msg-primary);
+}
+
+.toast-glass.success {
+  border-left-color: var(--msg-accent);
+}
+
+.toast-glass.error {
+  border-left-color: var(--msg-danger);
+}
+
+/* ============================================================================
+   12. RESPONSIVE DESIGN - MOBILE
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  /* Chat List - Full Screen on Mobile */
+  .kan-chat-list { 
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%; 
+    height: 100vh;
+    z-index: 10;
+    transform: translateX(-100%); 
+    transition: transform 0.4s ease; 
+  }
+  
+  .kan-chat-list.active { 
+    transform: translateX(0); 
+  }
+
+  /* Show Mobile Back Button */
+  .mobile-back-btn {
+    display: flex;
+  }
+
+  /* Chat Header - Compact */
+  .kan-chat-header {
+    padding: 10px 12px;
+  }
+
+  /* Messages Area - Optimized Mobile Spacing */
+  .kan-messages-area {
+    padding: 12px 8px;
+    gap: 8px;
+  }
+
+  /* Messages - Wider on Mobile for Better Space Usage */
+  .kan-message {
+    max-width: 88%;
+    gap: 6px;
+  }
+
+  .kan-message-bubble {
+    font-size: 14.5px;
+    padding: 10px 13px;
+    border-radius: 18px 18px 18px 4px;
+    line-height: 1.45;
+  }
+
+  .kan-message.kan-sent .kan-message-bubble {
+    border-radius: 18px 18px 4px 18px;
+  }
+
+  /* Message Avatar - Slightly Smaller */
+  .kan-message-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Message Time - Smaller Font */
+  .kan-message-time {
+    font-size: 9px;
+    padding: 2px 0;
+  }
+
+  /* Reply Context - Compact */
+  .message-reply-context {
+    padding: 5px 8px;
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  /* Input Area - Optimized */
+  .kan-input-area { 
+    padding: 10px 10px 12px 10px;
+  }
+
+  /* Input Context Bar - Compact */
+  .input-context-bar {
+    padding: 6px 10px;
+    margin-bottom: 8px;
+  }
+
+  .context-info span {
+    font-size: 12px;
+  }
+
+  /* Input Row - Better Spacing */
+  .kan-input-row {
+    gap: 6px;
+  }
+
+  .kan-input-wrapper {
+    padding: 8px 12px;
+    min-height: 40px;
+  }
+
+  .kan-message-input {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  /* Buttons - Optimized Size */
+  .kan-attach-btn,
+  .kan-send-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+
+  /* Attach Menu Position */
+  .attach-menu {
+    bottom: 52px;
+    left: 4px;
+  }
+
+  /* Message Reactions - Compact */
+  .message-reactions {
+    padding: 3px 5px;
+    margin-top: 3px;
+  }
+
+  .reaction-emoji {
+    font-size: 13px;
+    padding: 2px 5px;
+  }
+
+  /* Header Info - Compact */
+  .kan-header-name {
+    font-size: 14.5px;
+  }
+
+  .kan-header-status {
+    font-size: 11px;
+  }
+
+  /* Media Picker - Full Screen */
+  .media-picker { 
+    width: 100%; 
+    height: 100%; 
+    border-radius: 0;
+    padding: 16px;
+  }
+
+  /* Media Grid - Optimized */
+  .media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    gap: 8px;
+  }
+
+  .media-item {
+    height: 105px;
+  }
+
+  /* Video Modal - Full Screen */
+  .video-modal {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    padding: 16px;
+  }
+
+  /* Call Modal - Optimized */
+  .call-modal {
+    width: 95%;
+    padding: 32px 20px;
+  }
+
+  .call-avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .call-timer {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+
+  .call-btn {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+  }
+
+  /* Toast - Mobile Positioning */
+  .toasts-container {
+    top: 70px;
+    right: 12px;
+    left: 12px;
+    max-width: none;
+  }
+
+  .toast-glass {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 480px) {
+  /* Header Actions - Tighter Spacing */
+  .kan-header-actions {
+    gap: 3px;
+  }
+
+  /* Header Buttons - Smaller */
+  .kan-header-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  /* Messages Area - More Compact */
+  .kan-messages-area {
+    padding: 10px 6px;
+    gap: 6px;
+  }
+
+  /* Messages - Maximum Width */
+  .kan-message {
+    max-width: 90%;
+    gap: 4px;
+  }
+
+  .kan-message-bubble {
+    font-size: 14px;
+    padding: 9px 11px;
+  }
+
+  /* Message Avatar - Smaller */
+  .kan-message-avatar {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Input Wrapper - Compact */
+  .kan-input-wrapper {
+    padding: 7px 11px;
+    min-height: 38px;
+  }
+
+  .kan-message-input {
+    font-size: 14.5px;
+  }
+
+  /* Buttons - Smaller */
+  .kan-attach-btn,
+  .kan-send-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  /* Context Bar - Minimal */
+  .input-context-bar {
+    padding: 5px 8px;
+  }
+
+  .context-info span {
+    font-size: 11px;
+  }
+
+  /* Context Preview - Shorter */
+  .context-preview {
+    max-width: 100px;
+    font-size: 10px;
+  }
+
+  /* Cancel Button - Smaller */
+  .cancel-context-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+
+  /* Chat Header - Very Compact */
+  .kan-chat-header {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .kan-header-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .kan-header-name {
+    font-size: 14px;
+  }
+
+  .kan-header-status {
+    font-size: 10px;
+  }
+
+  /* Media Grid - Smaller */
+  .media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 6px;
+  }
+
+  .media-item {
+    height: 90px;
+  }
+
+  /* Toast - Full Width */
+  .toasts-container {
+    left: 8px;
+    right: 8px;
+  }
+
+  .toast-glass {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ============================================================================
+   END OF MESSAGES SECTION STYLES
+   ============================================================================ */

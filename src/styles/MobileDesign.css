@@ -1,0 +1,794 @@
+/* ===== MOBILE RESPONSIVE CSS - PERFECT APP DESIGN ===== */
+
+/* FEEDS TAB MOBILE */
+@media (max-width: 768px) {
+  .social-feeds-section-enhanced {
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  .feeds-layout {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .feeds-main {
+    width: 100%;
+    padding: 8px;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .feeds-sidebar {
+    position: sticky;
+    bottom: 60px;
+    width: 100%;
+    padding: 0;
+    z-index: 100;
+  }
+
+  .trending-card-glass {
+    border-radius: 0;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .trending-header {
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 1;
+  }
+
+  .trending-list {
+    padding: 8px 16px 16px;
+  }
+
+  .trending-item {
+    padding: 10px 12px;
+    margin-bottom: 6px;
+  }
+
+  /* POST CARDS */
+  .post-card-glass {
+    border-radius: 16px;
+    margin-bottom: 12px;
+    padding: 16px;
+  }
+
+  .post-header {
+    margin-bottom: 12px;
+  }
+
+  .post-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .post-user-name {
+    font-size: 14px;
+  }
+
+  .post-user-handle {
+    font-size: 12px;
+  }
+
+  .post-time {
+    font-size: 11px;
+  }
+
+  .post-content {
+    padding: 12px 0;
+  }
+
+  .post-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .post-media-grid {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .post-actions-bar {
+    padding-top: 12px;
+    gap: 8px;
+  }
+
+  .post-action-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .post-action-btn i {
+    font-size: 18px;
+  }
+
+  .post-views {
+    font-size: 12px;
+  }
+
+  /* FAB BUTTON */
+  .fab-btn-glass {
+    bottom: 80px;
+    right: 16px;
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+  }
+
+  /* REFRESH INDICATOR */
+  .refresh-indicator {
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+
+  /* REPOST WRAPPER */
+  .repost-wrapper {
+    padding: 12px;
+  }
+
+  .repost-header {
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .original-post-card {
+    padding: 12px;
+  }
+}
+
+/* ACCOUNT SECTION MOBILE */
+@media (max-width: 768px) {
+  .account-container {
+    padding: 0;
+  }
+
+  .account-nav {
+    padding: 8px 16px;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+  }
+
+  .account-nav-tab {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .account-content {
+    padding: 16px;
+  }
+
+  /* PROFILE TAB */
+  .profile-header {
+    margin-bottom: 16px;
+  }
+
+  .profile-banner {
+    height: 140px;
+  }
+
+  .banner-upload-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .profile-avatar-section {
+    margin-top: -50px;
+    padding: 0 16px;
+  }
+
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .avatar-upload-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .profile-header-info {
+    padding: 16px;
+  }
+
+  .profile-name-section h2 {
+    font-size: 20px;
+  }
+
+  .username {
+    font-size: 14px;
+  }
+
+  .btn-edit-profile {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .profile-stats {
+    padding: 16px;
+    gap: 24px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+
+  .profile-section {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .wallet-display {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wallet-display code {
+    font-size: 11px;
+    word-break: break-all;
+  }
+
+  /* SETTINGS TAB */
+  .settings-section {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .settings-header {
+    margin-bottom: 16px;
+  }
+
+  .settings-title h3 {
+    font-size: 16px;
+  }
+
+  .settings-title p {
+    font-size: 12px;
+  }
+
+  .setting-item {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .setting-info label {
+    font-size: 14px;
+  }
+
+  .setting-info p {
+    font-size: 12px;
+  }
+
+  .setting-select {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .toggle-switch {
+    width: 48px;
+    height: 26px;
+  }
+
+  .toggle-slider::before {
+    width: 20px;
+    height: 20px;
+  }
+
+  .btn-security {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/* MESSAGES SECTION MOBILE */
+@media (max-width: 768px) {
+  .messages-layout {
+    height: calc(100vh - 60px);
+  }
+
+  .kan-chat-list {
+    position: fixed;
+    left: 0;
+    top: 60px;
+    width: 100%;
+    height: calc(100vh - 60px);
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .kan-chat-list.mobile-show {
+    transform: translateX(0);
+  }
+
+  .kan-chat-container {
+    width: 100%;
+  }
+
+  .kan-search-panel {
+    padding: 12px;
+  }
+
+  .kan-search-input {
+    padding: 10px 12px 10px 36px;
+    font-size: 14px;
+  }
+
+  .kan-chat-item {
+    padding: 12px;
+  }
+
+  .kan-chat-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .kan-chat-name {
+    font-size: 14px;
+  }
+
+  .kan-chat-preview {
+    font-size: 13px;
+  }
+
+  .kan-chat-time {
+    font-size: 11px;
+  }
+
+  .kan-chat-header {
+    padding: 12px 16px;
+  }
+
+  .kan-header-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .kan-header-name {
+    font-size: 14px;
+  }
+
+  .kan-messages-area {
+    height: calc(100vh - 200px);
+    padding: 12px;
+  }
+
+  .kan-message {
+    margin-bottom: 12px;
+  }
+
+  .kan-message-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .kan-message-bubble {
+    padding: 10px 14px;
+    max-width: 75%;
+  }
+
+  .kan-message-text {
+    font-size: 14px;
+  }
+
+  .kan-message-time {
+    font-size: 11px;
+  }
+
+  .kan-input-area {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .kan-message-input {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .kan-input-btn,
+  .kan-send-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .mobile-back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    margin-right: 8px;
+  }
+}
+
+/* POST MODAL MOBILE */
+@media (max-width: 768px) {
+  .post-modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .post-modal-glass {
+    width: 100%;
+    max-width: 100%;
+    height: 95vh;
+    border-radius: 24px 24px 0 0;
+    overflow-y: auto;
+  }
+
+  .modal-close-btn-glass {
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .post-modal-content {
+    padding: 16px;
+  }
+
+  .modal-post-card {
+    padding: 16px;
+  }
+
+  .comments-section-glass {
+    padding: 16px;
+    margin-top: 16px;
+  }
+
+  .comment-compose {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .compose-input {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .compose-submit-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .comment-thread-item {
+    padding: 12px 0;
+  }
+
+  .comment-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .comment-text {
+    font-size: 14px;
+  }
+}
+
+/* CREATE POST MODAL MOBILE */
+@media (max-width: 768px) {
+  .create-post-modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .create-post-modal-container {
+    width: 100%;
+    max-width: 100%;
+    height: 95vh;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .create-post-header {
+    padding: 16px 20px;
+  }
+
+  .create-post-body {
+    padding: 16px 20px;
+  }
+
+  .post-textarea {
+    font-size: 15px;
+    min-height: 150px;
+  }
+
+  .create-post-footer {
+    padding: 16px 20px;
+  }
+
+  .post-actions {
+    gap: 8px;
+  }
+
+  .action-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .submit-post-btn {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
+
+/* PROFILE POPUP MODAL MOBILE */
+@media (max-width: 768px) {
+  .profile-popup-modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .profile-popup-content {
+    width: 100%;
+    max-width: 100%;
+    height: 90vh;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .profile-popup-banner {
+    height: 120px;
+  }
+
+  .profile-popup-avatar {
+    width: 80px;
+    height: 80px;
+    margin-top: -40px;
+  }
+
+  .profile-popup-info {
+    padding: 12px 20px;
+  }
+
+  .profile-popup-name {
+    font-size: 18px;
+  }
+
+  .profile-popup-handle {
+    font-size: 13px;
+  }
+
+  .profile-popup-bio {
+    font-size: 13px;
+  }
+
+  .profile-popup-stats {
+    padding: 12px 20px;
+  }
+
+  .profile-popup-actions {
+    padding: 16px 20px;
+    gap: 8px;
+  }
+
+  .profile-popup-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+/* TOAST NOTIFICATIONS MOBILE */
+@media (max-width: 768px) {
+  .toasts-container {
+    bottom: 80px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  .toast-glass {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+
+/* CONFIRM MODAL MOBILE */
+@media (max-width: 768px) {
+  .confirm-modal-glass {
+    width: 90%;
+    max-width: 90%;
+    padding: 20px;
+  }
+
+  .confirm-header h3 {
+    font-size: 18px;
+  }
+
+  .confirm-body p {
+    font-size: 14px;
+  }
+
+  .confirm-footer {
+    gap: 10px;
+  }
+
+  .btn-cancel,
+  .btn-confirm-danger {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+/* EMPTY STATE MOBILE */
+@media (max-width: 768px) {
+  .empty-state-glass {
+    padding: 40px 20px;
+  }
+
+  .empty-state-glass i {
+    font-size: 48px;
+  }
+
+  .empty-state-glass h3 {
+    font-size: 18px;
+  }
+
+  .empty-state-glass p {
+    font-size: 13px;
+  }
+}
+
+/* LOADING STATE MOBILE */
+@media (max-width: 768px) {
+  .feeds-loading,
+  .account-loading,
+  .loading-state {
+    padding: 40px 20px;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+  }
+
+  .loading-state p {
+    font-size: 13px;
+  }
+}
+
+/* SCROLLBAR FOR MOBILE */
+@media (max-width: 768px) {
+  .feeds-main::-webkit-scrollbar,
+  .trending-card-glass::-webkit-scrollbar,
+  .kan-messages-area::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .feeds-main::-webkit-scrollbar-track,
+  .trending-card-glass::-webkit-scrollbar-track,
+  .kan-messages-area::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .feeds-main::-webkit-scrollbar-thumb,
+  .trending-card-glass::-webkit-scrollbar-thumb,
+  .kan-messages-area::-webkit-scrollbar-thumb {
+    background: rgba(255, 0, 128, 0.3);
+    border-radius: 2px;
+  }
+}
+
+/* PULL TO REFRESH HINT */
+@media (max-width: 768px) {
+  .pull-refresh-hint {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 0, 128, 0.1);
+    border: 1px solid rgba(255, 0, 128, 0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: top 0.3s ease;
+  }
+
+  .pull-refresh-hint.show {
+    top: 16px;
+  }
+
+  .pull-refresh-hint i {
+    animation: bounce 1s infinite;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* NO NEW POSTS POPUP */
+.no-new-posts-popup {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 24px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  animation: slideUpPopup 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 1000;
+}
+
+.no-new-posts-popup.hide {
+  animation: slideDownPopup 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-new-posts-popup i {
+  font-size: 18px;
+  color: var(--text-dim);
+}
+
+@keyframes slideUpPopup {
+  to {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes slideDownPopup {
+  to {
+    transform: translateX(-50%) translateY(100px);
+  }
+}

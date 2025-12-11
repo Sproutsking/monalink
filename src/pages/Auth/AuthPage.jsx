@@ -1,128 +1,117 @@
 // ============================================================================
 // PAGES/AUTH/AUTHPAGE.JSX
-// Authentication Page - Sign In & Sign Up
+// Authentication Page - REAL Supabase Integration
 // ============================================================================
 
 import React, { useState } from 'react';
 import SignInForm from './components/SignInForm';
 import SignUpForm from './components/SignUpForm';
+import { supabase } from '../../config/supabase';
 
 const AuthPage = ({ onAuthSuccess }) => {
-  const [activeForm, setActiveForm] = useState('signin'); // 'signin' or 'signup'
+  const [activeForm, setActiveForm] = useState('signin');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   // ============================================================================
-  // AUTHENTICATION HANDLERS
+  // SIGN IN - REAL SUPABASE
   // ============================================================================
-
   const handleSignIn = async (email, password) => {
     setLoading(true);
     setError('');
 
     try {
-      // TODO: Replace with Supabase authentication
-      // const { data, error } = await supabase.auth.signInWithPassword({
-      //   email: email,
-      //   password: password,
-      // });
-      // 
-      // if (error) throw error;
-      // 
-      // // Store user session
-      // localStorage.setItem('token', data.session.access_token);
-      // localStorage.setItem('user', JSON.stringify(data.user));
-      // 
-      // onAuthSuccess(data.user);
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-      // MOCK SIGN IN - Remove when connecting to Supabase
-      setTimeout(() => {
-        const mockUser = {
-          id: 'user_12345',
-          email: email,
-          username: email.split('@')[0],
-        };
-        localStorage.setItem('user', JSON.stringify(mockUser));
-        onAuthSuccess(mockUser);
+      if (error) throw error;
+
+      // Check if email is verified
+      if (data.user && !data.user.email_confirmed_at) {
+        await supabase.auth.signOut();
+        setError('Please verify your email before signing in. Check your inbox!');
         setLoading(false);
-      }, 1500);
+        return;
+      }
 
+      onAuthSuccess(data.user);
     } catch (err) {
+      console.error('Sign in error:', err);
       setError(err.message || 'Invalid email or password');
+    } finally {
       setLoading(false);
     }
   };
 
+  // ============================================================================
+  // SIGN UP - REAL SUPABASE
+  // ============================================================================
   const handleSignUp = async (userData) => {
     setLoading(true);
     setError('');
 
     try {
-      // TODO: Replace with Supabase authentication + EmailJS
-      // 
-      // Step 1: Create user in Supabase
-      // const { data, error } = await supabase.auth.signUp({
-      //   email: userData.email,
-      //   password: userData.password,
-      //   options: {
-      //     data: {
-      //       username: userData.username,
-      //       display_name: userData.displayName,
-      //     }
-      //   }
-      // });
-      // 
-      // if (error) throw error;
-      // 
-      // Step 2: Send welcome email using EmailJS
-      // await emailjs.send(
-      //   'YOUR_SERVICE_ID',
-      //   'YOUR_TEMPLATE_ID',
-      //   {
-      //     to_email: userData.email,
-      //     to_name: userData.displayName,
-      //     from_name: 'Your App Name',
-      //   },
-      //   'YOUR_PUBLIC_KEY'
-      // );
-      // 
-      // Store session
-      // localStorage.setItem('token', data.session.access_token);
-      // localStorage.setItem('user', JSON.stringify(data.user));
-      // 
-      // onAuthSuccess(data.user);
+      // Create user in Supabase
+      const { data, error } = await supabase.auth.signUp({
+        email: userData.email,
+        password: userData.password,
+        options: {
+          data: {
+            username: userData.username,
+            display_name: userData.displayName,
+          },
+          emailRedirectTo: `${window.location.origin}/auth/callback`
+        }
+      });
 
-      // MOCK SIGN UP - Remove when connecting to Supabase
-      setTimeout(() => {
-        const mockUser = {
-          id: 'user_' + Date.now(),
-          email: userData.email,
-          username: userData.username,
-          displayName: userData.displayName,
-        };
-        localStorage.setItem('user', JSON.stringify(mockUser));
-        onAuthSuccess(mockUser);
+      if (error) throw error;
+
+      // Check if email confirmation is required
+      if (data.user && !data.session) {
+        alert('Account created! Please check your email to verify your account before signing in.');
+        setActiveForm('signin');
         setLoading(false);
-      }, 1500);
+        return;
+      }
 
+      // If email confirmation is disabled, log them in immediately
+      if (data.user && data.session) {
+        onAuthSuccess(data.user);
+      }
     } catch (err) {
-      setError(err.message || 'Failed to create account');
+      console.error('Sign up error:', err);
+      
+      // Handle specific errors
+      if (err.message.includes('already registered')) {
+        setError('This email is already registered. Please sign in instead.');
+      } else if (err.message.includes('Password')) {
+        setError('Password must be at least 8 characters');
+      } else {
+        setError(err.message || 'Failed to create account');
+      }
+    } finally {
       setLoading(false);
     }
   };
 
+  // ============================================================================
+  // GOOGLE SIGN IN
+  // ============================================================================
   const handleGoogleSignIn = async () => {
     try {
-      // TODO: Implement Google OAuth with Supabase
-      // const { data, error } = await supabase.auth.signInWithOAuth({
-      //   provider: 'google',
-      // });
-      // 
-      // if (error) throw error;
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`
+        }
+      });
 
-      alert('Google Sign In - Coming Soon!');
+      if (error) throw error;
     } catch (err) {
-      setError('Google sign in failed');
+      console.error('Google sign in error:', err);
+      setError('Google sign in failed. Please try again.');
     }
   };
 

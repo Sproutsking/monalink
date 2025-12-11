@@ -8,6 +8,8 @@ import './styles/community.css';
 import './styles/message.css';
 import './styles/account.css';
 import './styles/auth.css';
+import './styles/pop-up.css';
+import './styles/MobileDesign.css';
 import './styles/background.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

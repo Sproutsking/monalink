@@ -1,49 +1,114 @@
-// ============================================================================
-// PAGES/SOCIAL/TABS/TRENDINGTAB.JSX
-// ============================================================================
-
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { getTrendingHashtags } from '../../../services/postService';
+import { getXTrends } from '../../../services/trendService';
 
 const TrendingTab = () => {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [activeXFilter, setActiveXFilter] = useState('all');
+  const [internalTrends, setInternalTrends] = useState([]);
+  const [xTrends, setXTrends] = useState([]);
+  const [loadingInternal, setLoadingInternal] = useState(true);
+  const [loadingX, setLoadingX] = useState(true);
 
-  const trendingHashtags = [
-    { rank: 1, topic: '#MONToTheMoon', posts: '24.7K', change: '+1,247%', category: 'crypto' },
-    { rank: 2, topic: '#DeFiRevolution', posts: '18.3K', change: '+987%', category: 'defi' },
-    { rank: 3, topic: '#BlockchainFuture', posts: '12.1K', change: '+654%', category: 'crypto' },
-    { rank: 4, topic: '#NFTArt', posts: '9.8K', change: '+543%', category: 'nft' },
-    { rank: 5, topic: '#Web3Gaming', posts: '8.5K', change: '+432%', category: 'nft' },
-    { rank: 6, topic: '#CryptoNews', posts: '7.2K', change: '+321%', category: 'crypto' },
-    { rank: 7, topic: '#SmartContracts', posts: '6.4K', change: '+289%', category: 'defi' },
-    { rank: 8, topic: '#Metaverse', posts: '5.9K', change: '+245%', category: 'nft' },
-  ];
+  const internalFilterRef = useRef(null);
+  const xFilterRef = useRef(null);
 
-  const platformTrending = {
-    twitter: [
-      { rank: 1, topic: '#MONToTheMoon', posts: '24.7K', change: '+1,247%' },
-      { rank: 2, topic: '#DeFiRevolution', posts: '18.3K', change: '+987%' },
-      { rank: 3, topic: '#BlockchainFuture', posts: '12.1K', change: '+654%' },
-    ],
-    facebook: [
-      { rank: 1, topic: '#CryptoInvesting', posts: '21.4K', change: '+1,156%' },
-      { rank: 2, topic: '#MONToTheMoon', posts: '19.8K', change: '+1,034%' },
-      { rank: 3, topic: '#DeFiForAll', posts: '15.2K', change: '+876%' },
-    ],
-    instagram: [
-      { rank: 1, topic: '#NFTArt', posts: '32.1K', change: '+1,567%' },
-      { rank: 2, topic: '#CryptoLife', posts: '27.5K', change: '+1,345%' },
-      { rank: 3, topic: '#BlockchainArt', posts: '22.8K', change: '+1,123%' },
-    ]
+  const formatCount = (count) => {
+    if (!count || count === 0) return '0';
+    if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
+    if (count >= 1000) return `${(count / 1000).toFixed(1)}K`;
+    return count.toString();
   };
 
-  const filteredHashtags = activeFilter === 'all' 
-    ? trendingHashtags 
-    : trendingHashtags.filter(item => item.category === activeFilter);
+  const categorizeTopic = (topic) => {
+    const lower = topic.toLowerCase();
+
+    const cryptoKeywords = [
+      'btc','bitcoin','eth','ethereum','sol','solana','ada','xrp','doge','shib','avax','matic','dot','link',
+      'near','hbar','xlm','vet','fil','mana','sand','enj','chz','gala','axie','crypto','coin','token',
+      'airdrop','pump','moon','100x','gem','staking','farm','lending','dex','uniswap','pancake','sushi',
+      'curve','aave','compound','maker','defi','web3','blockchain','wallet','ledger','phantom','opensea',
+      'blur','magiceden','nft','collectible','pfp','ape','punk','doodle','metaverse','decentraland','sandbox'
+    ];
+
+    if (lower.includes('nft') || lower.includes('opensea') || lower.includes('collectible')) return 'nft';
+    if (lower.includes('defi') || lower.includes('yield') || lower.includes('farm') || lower.includes('lending')) return 'defi';
+    if (cryptoKeywords.some(k => lower.includes(k))) return 'crypto';
+    return 'others';
+  };
+
+  const loadInternalTrends = async () => {
+    setLoadingInternal(true);
+    try {
+      const result = await getTrendingHashtags(20, 24);
+      if (result.success && result.trending) {
+        const enhanced = result.trending.map((t, i) => ({
+          rank: i + 1,
+          topic: t.hashtag,
+          posts: formatCount(t.posts_count),
+          change: '',
+          category: categorizeTopic(t.hashtag)
+        }));
+        setInternalTrends(enhanced);
+      }
+    } catch (err) { console.error(err); }
+    finally { setLoadingInternal(false); }
+  };
+
+  const loadXTrendsData = async () => {
+    setLoadingX(true);
+    try {
+      const result = await getXTrends(20);
+      if (result.success && result.trends.length > 0) {
+        const enhanced = result.trends.map((t, i) => ({
+          rank: i + 1,
+          topic: t.topic,
+          posts: t.posts,
+          change: t.change,
+          category: categorizeTopic(t.topic)
+        }));
+        setXTrends(enhanced);
+      } else {
+        setXTrends([]);
+      }
+    } catch (err) {
+      console.error('X trends error:', err);
+      setXTrends([]);
+    } finally {
+      setLoadingX(false);
+    }
+  };
+
+  useEffect(() => {
+    loadInternalTrends();
+    loadXTrendsData();
+    const interval = setInterval(loadXTrendsData, 8 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // FIXED: Both filteredInternal and filteredX are properly defined
+  const filteredInternal = activeFilter === 'all'
+    ? internalTrends
+    : activeFilter === 'others'
+      ? internalTrends.filter(t => t.category === 'others')
+      : internalTrends.filter(t => t.category === activeFilter);
+
+  const getFilteredX = () => {
+    if (xTrends.length === 0) return [];
+    if (activeXFilter === 'all') return xTrends;
+    if (activeXFilter === 'others') return xTrends.filter(t => t.category === 'others');
+    return xTrends.filter(t => t.category === activeXFilter);
+  };
+
+  const filteredX = getFilteredX();
+
+  const filters = ['all', 'crypto', 'defi', 'nft', 'others'];
 
   return (
     <div className="social-trending-full active" data-content="social-trending">
       <div className="trending-layout">
-        {/* Main Trending Content */}
+
+        {/* MAIN: YOUR PLATFORM */}
         <div className="trending-main">
           <div className="social-trending-grid">
             <div className="social-trending-card">
@@ -51,130 +116,111 @@ const TrendingTab = () => {
                 <i className="fas fa-hashtag"></i>
                 <span>Trending Hashtags</span>
               </div>
-              <div className="social-trending-tabs">
-                <button 
-                  className={`social-trending-tab ${activeFilter === 'all' ? 'active' : ''}`}
-                  onClick={() => setActiveFilter('all')}
-                >
-                  All
-                </button>
-                <button 
-                  className={`social-trending-tab ${activeFilter === 'crypto' ? 'active' : ''}`}
-                  onClick={() => setActiveFilter('crypto')}
-                >
-                  Crypto
-                </button>
-                <button 
-                  className={`social-trending-tab ${activeFilter === 'defi' ? 'active' : ''}`}
-                  onClick={() => setActiveFilter('defi')}
-                >
-                  DeFi
-                </button>
-                <button 
-                  className={`social-trending-tab ${activeFilter === 'nft' ? 'active' : ''}`}
-                  onClick={() => setActiveFilter('nft')}
-                >
-                  NFTs
-                </button>
+
+              <div className="social-trending-tabs" ref={internalFilterRef} style={{ overflowX: 'auto', whiteSpace: 'nowrap', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+                <style jsx>{`.social-trending-tabs::-webkit-scrollbar { display: none; }`}</style>
+                {filters.map(f => (
+                  <button
+                    key={f}
+                    className={`social-trending-tab ${activeFilter === f ? 'active' : ''}`}
+                    onClick={() => setActiveFilter(f)}
+                    style={{ display: 'inline-block', marginRight: '8px' }}
+                  >
+                    {f.charAt(0).toUpperCase() + f.slice(1)}
+                  </button>
+                ))}
               </div>
+
               <div className="social-trending-list-full">
-                {filteredHashtags.map(item => (
-                  <div key={item.rank} className="social-trending-item-full">
+                {loadingInternal ? (
+                  <div className="loading-state"><div className="spinner"></div><p>Loading trends...</p></div>
+                ) : filteredInternal.length === 0 ? (
+                  <div className="empty-state-glass"><p>No trends in this category yet</p></div>
+                ) : (
+                  filteredInternal.map(item => (
+                    <div key={item.rank} className="social-trending-item-full">
+                      <div className="social-trending-rank">{item.rank}</div>
+                      <div className="social-trending-content">
+                        <div className="social-trending-topic">{item.topic}</div>
+                        <div className="social-trending-desc">{item.posts} posts</div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* X TRENDS SIDEBAR */}
+        <div className="trending-sidebar">
+          <div className="platform-trending-card">
+            <div className="social-trending-header">
+              <div className="platform-icon twitter"><i className="fab fa-x-twitter"></i></div>
+              <span className="social-trending-title">Trending on X</span>
+            </div>
+
+            <div className="social-trending-tabs" ref={xFilterRef} style={{ overflowX: 'auto', whiteSpace: 'nowrap', scrollbarWidth: 'none', msOverflowStyle: 'none', marginBottom: '12px', padding: '0 12px' }}>
+              <style jsx>{`.social-trending-tabs::-webkit-scrollbar { display: none; }`}</style>
+              {filters.map(f => (
+                <button
+                  key={f}
+                  className={`social-trending-tab ${activeXFilter === f ? 'active' : ''}`}
+                  onClick={() => setActiveXFilter(f)}
+                  style={{ display: 'inline-block', marginRight: '8px' }}
+                >
+                  {f.charAt(0).toUpperCase() + f.slice(1)}
+                </button>
+              ))}
+            </div>
+
+            <div className="social-trending-items">
+              {loadingX ? (
+                Array(6).fill().map((_, i) => (
+                  <div key={i} className="social-trending-item">
+                    <div className="social-trending-rank">{i + 1}</div>
+                    <div className="social-trending-content">
+                      <div className="social-trending-topic skeleton-text"></div>
+                      <div className="social-trending-desc skeleton-text"></div>
+                    </div>
+                  </div>
+                ))
+              ) : filteredX.length === 0 ? (
+                <div className="empty-state-glass">
+                  <p>
+                    {activeXFilter === 'all' 
+                      ? 'No live trends available right now' 
+                      : activeXFilter === 'others'
+                        ? 'No non-crypto trends right now'
+                        : `No ${activeXFilter} trends spiking on X`
+                    }
+                  </p>
+                  <button onClick={loadXTrendsData} style={{ marginTop: '10px', background: 'none', border: '1px solid var(--glass-border)', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer' }}>
+                    <i className="fas fa-sync-alt"></i> Refresh Live
+                  </button>
+                </div>
+              ) : (
+                filteredX.map(item => (
+                  <div key={item.rank} className="social-trending-item">
                     <div className="social-trending-rank">{item.rank}</div>
                     <div className="social-trending-content">
                       <div className="social-trending-topic">{item.topic}</div>
                       <div className="social-trending-desc">{item.posts} posts</div>
                     </div>
                     <div className="social-trending-stats">
+                      <div className="social-trending-count">{item.posts}</div>
                       <div className="social-trending-change">{item.change}</div>
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Platform Trending Sidebar */}
-        <div className="trending-sidebar">
-          {/* Twitter/X Trending */}
-          <div className="platform-trending-card">
-            <div className="social-trending-header">
-              <div className="platform-icon twitter">
-                <i className="fab fa-x-twitter"></i>
-              </div>
-              <span className="social-trending-title">X Trending</span>
-            </div>
-            <div className="social-trending-items">
-              {platformTrending.twitter.map(item => (
-                <div key={item.rank} className="social-trending-item">
-                  <div className="social-trending-rank">{item.rank}</div>
-                  <div className="social-trending-content">
-                    <div className="social-trending-topic">{item.topic}</div>
-                    <div className="social-trending-desc">{item.posts} posts</div>
-                  </div>
-                  <div className="social-trending-stats">
-                    <div className="social-trending-count">{item.posts}</div>
-                    <div className="social-trending-change">{item.change}</div>
-                  </div>
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
 
-          {/* Facebook Trending */}
-          <div className="platform-trending-card">
-            <div className="social-trending-header">
-              <div className="platform-icon facebook">
-                <i className="fab fa-facebook-f"></i>
-              </div>
-              <span className="social-trending-title">Facebook Trending</span>
-            </div>
-            <div className="social-trending-items">
-              {platformTrending.facebook.map(item => (
-                <div key={item.rank} className="social-trending-item">
-                  <div className="social-trending-rank">{item.rank}</div>
-                  <div className="social-trending-content">
-                    <div className="social-trending-topic">{item.topic}</div>
-                    <div className="social-trending-desc">{item.posts} posts</div>
-                  </div>
-                  <div className="social-trending-stats">
-                    <div className="social-trending-count">{item.posts}</div>
-                    <div className="social-trending-change">{item.change}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Instagram Trending */}
-          <div className="platform-trending-card">
-            <div className="social-trending-header">
-              <div className="platform-icon instagram">
-                <i className="fab fa-instagram"></i>
-              </div>
-              <span className="social-trending-title">Instagram Trending</span>
-            </div>
-            <div className="social-trending-items">
-              {platformTrending.instagram.map(item => (
-                <div key={item.rank} className="social-trending-item">
-                  <div className="social-trending-rank">{item.rank}</div>
-                  <div className="social-trending-content">
-                    <div className="social-trending-topic">{item.topic}</div>
-                    <div className="social-trending-desc">{item.posts} posts</div>
-                  </div>
-                  <div className="social-trending-stats">
-                    <div className="social-trending-count">{item.posts}</div>
-                    <div className="social-trending-change">{item.change}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="trending-footer-container">
-              <div className="privacy trending-footer">Privacy</div>
-              <div className="support trending-footer">Support</div>
-              <div className="policy trending-footer">Policy</div>
-            </div>
+          <div className="trending-footer-container">
+            <div className="privacy trending-footer">Privacy</div>
+            <div className="support trending-footer">Support</div>
+            <div className="policy trending-footer">Policy</div>
           </div>
         </div>
       </div>

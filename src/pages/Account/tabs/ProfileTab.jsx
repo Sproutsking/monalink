@@ -4,13 +4,14 @@
 // ============================================================================
 
 import React, { useState, useRef } from 'react';
+import { logout } from '../../../services/authService';
 
 const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editedData, setEditedData] = useState({ ...userData });
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
-  
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const avatarInputRef = useRef(null);
   const bannerInputRef = useRef(null);
 
@@ -55,6 +56,7 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
     });
 
     setSaving(false);
+
     if (result.success) {
       setIsEditing(false);
       setMessage({ type: 'success', text: result.message });
@@ -77,6 +79,7 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
       setMessage({ type: 'error', text: 'Please upload an image file' });
       return;
     }
+
     if (file.size > 5 * 1024 * 1024) { // 5MB limit
       setMessage({ type: 'error', text: 'Image must be smaller than 5MB' });
       return;
@@ -102,6 +105,7 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
       setMessage({ type: 'error', text: 'Please upload an image file' });
       return;
     }
+
     if (file.size > 10 * 1024 * 1024) { // 10MB limit
       setMessage({ type: 'error', text: 'Image must be smaller than 10MB' });
       return;
@@ -125,6 +129,27 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
     setTimeout(() => setMessage({ type: '', text: '' }), 2000);
   };
 
+  const handleLogout = async () => {
+    try {
+      // Clear storage immediately
+      localStorage.clear();
+      sessionStorage.clear();
+      
+      // Call logout to clear Supabase session
+      await logout();
+      
+      // Force page reload to auth page
+      window.location.replace('/');
+      
+    } catch (error) {
+      console.error('Logout error:', error);
+      // Force clear and redirect even on error
+      localStorage.clear();
+      sessionStorage.clear();
+      window.location.replace('/');
+    }
+  };
+
   // ============================================================================
   // RENDER
   // ============================================================================
@@ -141,13 +166,15 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
 
       {/* Profile Header with Banner */}
       <div className="profile-header">
-        <div 
+        <div
           className="profile-banner"
-          style={{ 
-            backgroundImage: userData.banner ? `url(${userData.banner})` : 'var(--primary-gradient)'
+          style={{
+            backgroundImage: userData.banner
+              ? `url(${userData.banner})`
+              : 'var(--primary-gradient)'
           }}
         >
-          <button 
+          <button
             className="banner-upload-btn"
             onClick={() => bannerInputRef.current.click()}
             disabled={saving}
@@ -155,7 +182,7 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
             <i className="fas fa-camera"></i>
             <span>Change Banner</span>
           </button>
-          <input 
+          <input
             ref={bannerInputRef}
             type="file"
             accept="image/*"
@@ -174,14 +201,14 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
                   <i className="fas fa-user"></i>
                 </div>
               )}
-              <button 
+              <button
                 className="avatar-upload-btn"
                 onClick={() => avatarInputRef.current.click()}
                 disabled={saving}
               >
                 <i className="fas fa-camera"></i>
               </button>
-              <input 
+              <input
                 ref={avatarInputRef}
                 type="file"
                 accept="image/*"
@@ -212,15 +239,15 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
                 </button>
               ) : (
                 <>
-                  <button 
-                    className="btn-cancel" 
+                  <button
+                    className="btn-cancel"
                     onClick={handleCancel}
                     disabled={saving}
                   >
                     Cancel
                   </button>
-                  <button 
-                    className="btn-save" 
+                  <button
+                    className="btn-save"
                     onClick={handleSave}
                     disabled={saving}
                   >
@@ -271,7 +298,7 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
             <div className="form-group">
               <label>Display Name</label>
               {isEditing ? (
-                <input 
+                <input
                   type="text"
                   value={editedData.displayName || ''}
                   onChange={(e) => handleInputChange('displayName', e.target.value)}
@@ -286,10 +313,12 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
             <div className="form-group">
               <label>Username</label>
               {isEditing ? (
-                <input 
+                <input
                   type="text"
                   value={editedData.username || ''}
-                  onChange={(e) => handleInputChange('username', e.target.value.toLowerCase())}
+                  onChange={(e) =>
+                    handleInputChange('username', e.target.value.toLowerCase())
+                  }
                   placeholder="username"
                   maxLength="30"
                 />
@@ -310,7 +339,7 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
             <div className="form-group">
               <label>Bio</label>
               {isEditing ? (
-                <textarea 
+                <textarea
                   value={editedData.bio || ''}
                   onChange={(e) => handleInputChange('bio', e.target.value)}
                   placeholder="Tell us about yourself..."
@@ -330,7 +359,7 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
             <div className="form-group">
               <label>Location</label>
               {isEditing ? (
-                <input 
+                <input
                   type="text"
                   value={editedData.location || ''}
                   onChange={(e) => handleInputChange('location', e.target.value)}
@@ -354,7 +383,7 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
             <div className="form-group">
               <label>Website</label>
               {isEditing ? (
-                <input 
+                <input
                   type="url"
                   value={editedData.website || ''}
                   onChange={(e) => handleInputChange('website', e.target.value)}
@@ -363,7 +392,11 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
               ) : (
                 <p className="form-value">
                   {userData.website ? (
-                    <a href={userData.website} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={userData.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <i className="fas fa-external-link-alt"></i>
                       {userData.website}
                     </a>
@@ -388,7 +421,7 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
               <label>Wallet Address</label>
               <div className="wallet-display">
                 <code>{userData.walletAddress}</code>
-                <button 
+                <button
                   className="btn-copy"
                   onClick={copyWalletAddress}
                   title="Copy wallet address"
@@ -419,7 +452,54 @@ const ProfileTab = ({ userData, onUpdateProfile, onUploadAvatar, onUploadBanner 
             </div>
           </div>
         </div>
+
+        {/* Account Actions Section */}
+        <div className="profile-section account-actions-section">
+          <h3 className="section-title">
+            <i className="fas fa-cog"></i>
+            Account Actions
+          </h3>
+          
+          <div className="account-actions">
+            <button 
+              className="btn-logout-account"
+              onClick={() => setShowLogoutConfirm(true)}
+            >
+              <i className="fas fa-sign-out-alt"></i>
+              Logout
+            </button>
+          </div>
+        </div>
       </div>
+
+      {/* Logout Confirmation Modal */}
+      {showLogoutConfirm && (
+        <div className="confirm-overlay" onClick={() => setShowLogoutConfirm(false)}>
+          <div className="confirm-modal-glass" onClick={(e) => e.stopPropagation()}>
+            <div className="confirm-header">
+              <i className="fas fa-sign-out-alt"></i>
+              <h3>Logout</h3>
+            </div>
+            <div className="confirm-body">
+              <p>Are you sure you want to logout?</p>
+            </div>
+            <div className="confirm-footer">
+              <button 
+                className="btn-cancel" 
+                onClick={() => setShowLogoutConfirm(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="btn-confirm-danger" 
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

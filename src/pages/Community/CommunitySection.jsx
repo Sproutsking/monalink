@@ -108,4 +108,5 @@ const CommunitySection = ({ active, onMenuClick }) => {
     </section>
   );
 };
+
 export default CommunitySection;

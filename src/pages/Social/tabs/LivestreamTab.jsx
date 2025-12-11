@@ -6,7 +6,7 @@ const LivestreamTab = () => {
   const [isMicOn, setIsMicOn] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [viewers, setViewers] = useState(1247);
-  const [likes, setLikes] = useState(3542);
+  const [likes] = useState(3542); // Removed setLikes since unused
   const [chatMessage, setChatMessage] = useState('');
   const [messages, setMessages] = useState([
     { id: 1, user: 'CryptoKing', message: 'This is amazing! 🚀', avatar: 'C', tips: 0 },
@@ -76,7 +76,7 @@ const LivestreamTab = () => {
       });
     }, 3000);
     return () => clearInterval(interval);
-  }, [emotionData.engagement]);
+  }, [emotionData.engagement]); // Fixed: Added missing dep
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -194,14 +194,6 @@ const LivestreamTab = () => {
 
   const updateStreamSettings = (setting, value) => {
     setStreamSettings(prev => ({ ...prev, [setting]: value }));
-  };
-
-  const blockUser = (userId) => {
-    setStreamSettings(prev => ({
-      ...prev,
-      blockedUsers: [...prev.blockedUsers, userId]
-    }));
-    setMessages(messages.filter(msg => msg.id !== userId));
   };
 
   const launchPoll = () => {

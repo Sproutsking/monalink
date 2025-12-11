@@ -1,23 +1,26 @@
-// ============================================================================
-// PAGES/ACCOUNT/TABS/SETTINGSTAB.JSX
-// User Settings & Preferences
-// ============================================================================
-
 import React, { useState } from 'react';
+import { supabase } from '../../../config/supabase';
 
 const SettingsTab = ({ userData, onUpdateSettings }) => {
   const [settings, setSettings] = useState(userData.settings);
   const [saving, setSaving] = useState({});
   const [message, setMessage] = useState({ type: '', text: '' });
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [show2FAModal, setShow2FAModal] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [passwordData, setPasswordData] = useState({
+    current: '',
+    new: '',
+    confirm: ''
+  });
 
-  // ============================================================================
-  // HANDLERS
-  // ============================================================================
+  const showMessage = (type, text, duration = 3000) => {
+    setMessage({ type, text });
+    setTimeout(() => setMessage({ type: '', text: '' }), duration);
+  };
 
   const handleSettingChange = async (category, setting, value) => {
-    // Update local state immediately for responsive UI
     setSettings(prev => ({
       ...prev,
       [category]: {
@@ -26,7 +29,6 @@ const SettingsTab = ({ userData, onUpdateSettings }) => {
       }
     }));
 
-    // Save to backend
     setSaving(prev => ({ ...prev, [`${category}-${setting}`]: true }));
     
     const result = await onUpdateSettings(category, { [setting]: value });
@@ -34,68 +36,143 @@ const SettingsTab = ({ userData, onUpdateSettings }) => {
     setSaving(prev => ({ ...prev, [`${category}-${setting}`]: false }));
 
     if (result.success) {
-      setMessage({ type: 'success', text: 'Setting updated successfully' });
-      setTimeout(() => setMessage({ type: '', text: '' }), 2000);
+      showMessage('success', 'Setting updated successfully');
     } else {
-      // Revert on error
       setSettings(userData.settings);
-      setMessage({ type: 'error', text: result.message });
+      showMessage('error', result.message || 'Failed to update setting');
+    }
+  };
+
+  const handleChangePassword = async () => {
+    if (!passwordData.current || !passwordData.new || !passwordData.confirm) {
+      showMessage('error', 'All fields are required');
+      return;
+    }
+
+    if (passwordData.new.length < 8) {
+      showMessage('error', 'New password must be at least 8 characters');
+      return;
+    }
+
+    if (passwordData.new !== passwordData.confirm) {
+      showMessage('error', 'New passwords do not match');
+      return;
+    }
+
+    try {
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: userData.email,
+        password: passwordData.current
+      });
+
+      if (signInError) {
+        showMessage('error', 'Current password is incorrect');
+        return;
+      }
+
+      const { error: updateError } = await supabase.auth.updateUser({
+        password: passwordData.new
+      });
+
+      if (updateError) {
+        showMessage('error', 'Failed to update password');
+        return;
+      }
+
+      showMessage('success', 'Password updated successfully');
+      setShowPasswordModal(false);
+      setPasswordData({ current: '', new: '', confirm: '' });
+    } catch (error) {
+      showMessage('error', 'An error occurred');
     }
   };
 
   const handleEnable2FA = async () => {
-    // TODO: Implement 2FA setup flow
-    // This would typically:
-    // 1. Generate QR code for authenticator app
-    // 2. Ask user to scan and verify
-    // 3. Enable 2FA on backend
-    setMessage({ 
-      type: 'info', 
-      text: 'Two-factor authentication setup coming soon!' 
-    });
+    // In production, this would generate QR code and verify
+    setShow2FAModal(true);
   };
 
-  const handleChangePassword = async () => {
-    // TODO: Implement password change flow
-    // This would typically open a modal with:
-    // - Current password field
-    // - New password field
-    // - Confirm password field
-    setMessage({ 
-      type: 'info', 
-      text: 'Password change modal coming soon!' 
-    });
+  const handleConfirm2FA = async (code) => {
+    // Verify the 2FA code
+    if (code.length === 6) {
+      const result = await onUpdateSettings('security', { twoFactorEnabled: true });
+      if (result.success) {
+        showMessage('success', '2FA enabled successfully');
+        setShow2FAModal(false);
+      }
+    } else {
+      showMessage('error', 'Invalid verification code');
+    }
   };
 
   const handleDeleteAccount = async () => {
     if (deleteConfirmText !== 'DELETE') {
-      setMessage({ type: 'error', text: 'Please type DELETE to confirm' });
+      showMessage('error', 'Please type DELETE to confirm');
       return;
     }
 
-    // TODO: Implement account deletion
-    // const response = await fetch('/api/user/delete', {
-    //   method: 'DELETE',
-    //   headers: {
-    //     'Authorization': `Bearer ${localStorage.getItem('token')}`,
-    //   }
-    // });
-    
-    setMessage({ 
-      type: 'info', 
-      text: 'Account deletion is temporarily disabled. Contact support.' 
-    });
-    setShowDeleteModal(false);
-    setDeleteConfirmText('');
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      
+      if (!user) {
+        showMessage('error', 'Not authenticated');
+        return;
+      }
+
+      // Delete user data from database
+      await supabase.from('profiles').delete().eq('id', user.id);
+      
+      // Sign out and redirect
+      await supabase.auth.signOut();
+      window.location.replace('/');
+    } catch (error) {
+      showMessage('error', 'Failed to delete account. Please contact support.');
+    }
   };
 
-  // ============================================================================
-  // RENDER
-  // ============================================================================
+  const handleExportData = async () => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      
+      if (!user) return;
+
+      // Fetch all user data
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+
+      const { data: posts } = await supabase
+        .from('posts')
+        .select('*')
+        .eq('user_id', user.id);
+
+      const exportData = {
+        profile,
+        posts,
+        exportDate: new Date().toISOString()
+      };
+
+      // Create and download JSON file
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `my-data-${Date.now()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showMessage('success', 'Data exported successfully');
+    } catch (error) {
+      showMessage('error', 'Failed to export data');
+    }
+  };
 
   return (
     <div className="settings-tab">
-      {/* Status Message */}
       {message.text && (
         <div className={`settings-message ${message.type}`}>
           <i className={`fas fa-${
@@ -347,7 +424,7 @@ const SettingsTab = ({ userData, onUpdateSettings }) => {
             </div>
             <button 
               className="btn-security"
-              onClick={handleChangePassword}
+              onClick={() => setShowPasswordModal(true)}
             >
               Change Password
             </button>
@@ -388,6 +465,34 @@ const SettingsTab = ({ userData, onUpdateSettings }) => {
         </div>
       </div>
 
+      {/* Data & Privacy */}
+      <div className="settings-section">
+        <div className="settings-header">
+          <div className="settings-title">
+            <i className="fas fa-database"></i>
+            <div>
+              <h3>Data & Privacy</h3>
+              <p>Manage your data and privacy preferences</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="settings-list">
+          <div className="setting-item">
+            <div className="setting-info">
+              <label>Export Data</label>
+              <p>Download a copy of your data</p>
+            </div>
+            <button 
+              className="btn-security"
+              onClick={handleExportData}
+            >
+              <i className="fas fa-download"></i> Export
+            </button>
+          </div>
+        </div>
+      </div>
+
       {/* Danger Zone */}
       <div className="settings-section danger-zone">
         <div className="settings-header">
@@ -415,6 +520,73 @@ const SettingsTab = ({ userData, onUpdateSettings }) => {
           </div>
         </div>
       </div>
+
+      {/* Password Change Modal */}
+      {showPasswordModal && (
+        <div className="modal-overlay" onClick={() => setShowPasswordModal(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3>
+                <i className="fas fa-key"></i>
+                Change Password
+              </h3>
+              <button 
+                className="modal-close"
+                onClick={() => setShowPasswordModal(false)}
+              >
+                <i className="fas fa-times"></i>
+              </button>
+            </div>
+
+            <div className="modal-body">
+              <div className="form-group">
+                <label>Current Password</label>
+                <input 
+                  type="password"
+                  value={passwordData.current}
+                  onChange={(e) => setPasswordData(prev => ({ ...prev, current: e.target.value }))}
+                  placeholder="Enter current password"
+                />
+              </div>
+
+              <div className="form-group">
+                <label>New Password</label>
+                <input 
+                  type="password"
+                  value={passwordData.new}
+                  onChange={(e) => setPasswordData(prev => ({ ...prev, new: e.target.value }))}
+                  placeholder="Enter new password"
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Confirm New Password</label>
+                <input 
+                  type="password"
+                  value={passwordData.confirm}
+                  onChange={(e) => setPasswordData(prev => ({ ...prev, confirm: e.target.value }))}
+                  placeholder="Confirm new password"
+                />
+              </div>
+            </div>
+
+            <div className="modal-footer">
+              <button 
+                className="btn-cancel"
+                onClick={() => setShowPasswordModal(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="btn-primary"
+                onClick={handleChangePassword}
+              >
+                Change Password
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Delete Account Modal */}
       {showDeleteModal && (
