@@ -580,12 +580,15 @@
   flex: 1;
   padding: 16px;
   overflow-y: auto;
+  overflow-x: hidden !important;
   display: flex;
   flex-direction: column;
   gap: 12px;
   background: var(--bg-main);
   scrollbar-width: thin;
   scrollbar-color: rgba(200, 80, 200, 0.3) transparent;
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 .kan-messages-area::-webkit-scrollbar {
@@ -605,6 +608,9 @@
   animation: slideIn 0.3s ease;
   position: relative;
   align-self: flex-start;
+  width: auto !important;
+  min-width: 0 !important;
+  overflow: visible !important;
 }
 
 .kan-message.kan-sent {
@@ -622,6 +628,7 @@
   box-shadow: 0 2px 8px rgba(200, 80, 200, 0.2);
   width: 32px;
   height: 32px;
+  min-width: 32px !important;
 }
 
 .kan-message-avatar:hover {
@@ -635,7 +642,9 @@
   flex-direction: column;
   gap: 4px;
   position: relative;
-  max-width: 100%;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
 }
 
 /* 6.3 Reply Context */
@@ -666,13 +675,18 @@
   line-height: 1.5;
   color: var(--text);
   position: relative;
-  word-wrap: break-word;
-  word-break: break-word;
-  overflow-wrap: break-word;
+  word-wrap: break-word !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: pre-wrap !important;
   backdrop-filter: blur(10px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  max-width: 100%;
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  hyphens: auto !important;
 }
 
 .kan-message.kan-sent .kan-message-bubble {
@@ -691,11 +705,14 @@
 }
 
 .kan-message-text {
-  word-wrap: break-word;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  hyphens: auto;
-  white-space: pre-wrap;
+  word-wrap: break-word !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  hyphens: auto !important;
+  white-space: pre-wrap !important;
+  max-width: 100% !important;
+  display: block !important;
+  overflow: hidden !important;
 }
 
 .edited-label {
@@ -707,9 +724,12 @@
 
 .embedded-gif,
 .embedded-meme {
-  max-width: 100%;
+  max-width: 100% !important;
+  height: auto !important;
   border-radius: 8px;
   margin-top: 8px;
+  display: block !important;
+  object-fit: contain !important;
 }
 
 /* 6.5 Message Time & Read Receipt */
@@ -1638,31 +1658,59 @@
 
   /* Messages Area - Optimized Mobile Spacing */
   .kan-messages-area {
-    padding: 12px 8px;
+    padding: 12px 8px !important;
     gap: 8px;
+    overflow-x: hidden !important;
   }
 
   /* Messages - Wider on Mobile for Better Space Usage */
   .kan-message {
-    max-width: 88%;
+    max-width: 88% !important;
     gap: 6px;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .kan-message-content {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
   }
 
   .kan-message-bubble {
-    font-size: 14.5px;
-    padding: 10px 13px;
-    border-radius: 18px 18px 18px 4px;
-    line-height: 1.45;
+    font-size: 14.5px !important;
+    padding: 10px 13px !important;
+    border-radius: 18px 18px 18px 4px !important;
+    line-height: 1.45 !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: pre-wrap !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
   }
 
   .kan-message.kan-sent .kan-message-bubble {
-    border-radius: 18px 18px 4px 18px;
+    border-radius: 18px 18px 4px 18px !important;
+  }
+
+  .kan-message-text {
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: pre-wrap !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
   }
 
   /* Message Avatar - Slightly Smaller */
   .kan-message-avatar {
-    width: 28px;
-    height: 28px;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    flex-shrink: 0 !important;
   }
 
   /* Message Time - Smaller Font */
@@ -1760,6 +1808,15 @@
     height: 105px;
   }
 
+  /* Embedded Media - Force Contain */
+  .embedded-gif,
+  .embedded-meme {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
   /* Video Modal - Full Screen */
   .video-modal {
     width: 100vw;
@@ -1820,25 +1877,53 @@
 
   /* Messages Area - More Compact */
   .kan-messages-area {
-    padding: 10px 6px;
+    padding: 10px 6px !important;
     gap: 6px;
+    overflow-x: hidden !important;
   }
 
   /* Messages - Maximum Width */
   .kan-message {
-    max-width: 90%;
+    max-width: 90% !important;
     gap: 4px;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .kan-message-content {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
   }
 
   .kan-message-bubble {
-    font-size: 14px;
-    padding: 9px 11px;
+    font-size: 14px !important;
+    padding: 9px 11px !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: pre-wrap !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .kan-message-text {
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: pre-wrap !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
   }
 
   /* Message Avatar - Smaller */
   .kan-message-avatar {
-    width: 26px;
-    height: 26px;
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    flex-shrink: 0 !important;
   }
 
   /* Input Wrapper - Compact */
@@ -1908,6 +1993,15 @@
 
   .media-item {
     height: 90px;
+  }
+
+  /* Embedded Media - Force Contain */
+  .embedded-gif,
+  .embedded-meme {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
   }
 
   /* Toast - Full Width */
